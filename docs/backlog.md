@@ -140,7 +140,7 @@ Implementar o exercício de React Native focado em `useEffect`, conforme descrit
 
 ### Fase 5 — Finalização
 
-- [ ] **TODO-CMT-01:** Commit final com todos os artefatos
+- [x] **TODO-CMT-01:** Commit final com todos os artefatos – Concluído em [31/07/2026:11:15]
   - **Acceptance:** Todos os arquivos do projeto commitados no git
   - **Verify:** `git status` limpo, `git log --oneline` mostra o novo commit
   - **Complexidade:** baixa
@@ -169,13 +169,13 @@ Fase 0 (Skills) → Fase 1 (Init) → Fase 2 (Componente + App) → Fase 3 (Veri
 
 Antes de marcar como concluído:
 
-- [ ] Projeto Expo compila sem erros (`npx tsc --noEmit` ou `npx expo export --platform web`)
-- [ ] Componente `exercicio-use-effect` contém 4 `useEffect` distintos
-- [ ] Cenário 1: fetch com loading/error states
-- [ ] Cenário 2: timer com cleanup (clearInterval)
-- [ ] Cenário 3: debounce com setTimeout + clearTimeout, deps `[searchText, posts]`
-- [ ] Cenário 4: simulação online/offline com cleanup
-- [ ] `App.tsx` renderiza o componente
-- [ ] `docs/respostas.md` responde às 4 perguntas
-- [ ] `README.md` existe na raiz com seções completas
-- [ ] Todos os arquivos commitados no git
+- [x] Projeto Expo compila sem erros (`npx tsc --noEmit` ou `npx expo export --platform web`) – Concluído em [31/07/2026:11:15]
+- [x] Componente `exercicio-use-effect` contém 4 `useEffect` distintos – Concluído em [31/07/2026:11:15]
+- [x] Cenário 1: fetch com loading/error states – Concluído em [31/07/2026:11:15]
+- [x] Cenário 2: timer com cleanup (clearInterval) – Concluído em [31/07/2026:11:15]
+- [x] Cenário 3: debounce com setTimeout + clearTimeout, deps `[searchText, posts]` – Concluído em [31/07/2026:11:15]
+- [x] Cenário 4: simulação online/offline com cleanup – Concluído em [31/07/2026:11:15]
+- [x] `App.tsx` renderiza o componente – Concluído em [31/07/2026:11:15]
+- [x] `docs/respostas.md` responde às 4 perguntas – Concluído em [31/07/2026:11:15]
+- [x] `README.md` existe na raiz com seções completas – Concluído em [31/07/2026:11:15]
+- [x] Todos os arquivos commitados no git – Concluído em [31/07/2026:11:15]
