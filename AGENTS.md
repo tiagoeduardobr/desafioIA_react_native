@@ -2,13 +2,22 @@
 
 ## Purpose
 
-React Native learning exercise focused on `useEffect`. Single-screen component (`ExercicioUseEffect`) implementing four useEffect scenarios. **The repo starts empty** — no project scaffolding, no package.json, no app.json. First task for any agent: initialize the project.
+React Native learning exercise focused on `useEffect`. Single-screen component (`ExercicioUseEffect`) implementing four useEffect scenarios.
+
+**Metodologia:** Projeto guiado por IA OpenSource (OpenCode) usando orquestração de subagentes e Spec-Driven Development (SDD).
+
+**Artefatos finais obrigatórios do projeto:**
+- `README.md` — descrição do projeto, instruções de execução e aprendizados
+- `docs/respostas.md` — respostas às perguntas pós-implementação (seção "Post-implementation questions")
 
 ## Current state
 
-- Repository has **zero commits** and **no tracked files**.
-- Only file: `docs/desafio.md` (the exercise description — read it).
-- No React Native toolchain present. No CI, no lint config, no test setup.
+- Repository has **1 commit**: `5f12f42 Initial commit: add AGENTS.md and exercise description`
+- **Branch ativa:** `feature/implementacao-desafio-useeffect`
+- **Skills globais instaladas:** 23 Expo skills + `react-native-best-practices` (em `~/.agents/skills/`)
+- **Plano revisado** em `.opencode/plans/` (2 planos disponíveis)
+- **Skills de referência carregadas:** `expo-project-structure`, `expo-data-fetching`, `react-native-best-practices`
+- Projeto Expo + TypeScript ainda não inicializado (pendente de TODO-EXP-01).
 
 ## Exercise requirements (4 effects, 1 component)
 
@@ -30,10 +39,9 @@ All four scenarios live in a single component. Each uses a distinct `useEffect`.
 
 ## Initialization guidance
 
-First step must scaffold the project. Options (no preference set):
+First step must scaffold the project (Expo já escolhido):
 
-- **Expo** — simpler, recommended for this scope: `npx create-expo-app . --template blank`
-- **React Native CLI** — `npx react-native init DesafioIA .` (requires Android/iOS toolchain)
+- **Expo** — `npx create-expo-app . --template blank`
 
 After init, expect to create:
 - `src/` or `app/` directory for `ExercicioUseEffect` component
@@ -46,10 +54,35 @@ After init, expect to create:
 - No native modules required. Pure JS/TS.
 - Style: basic React Native `StyleSheet` is sufficient.
 
+## Skill Conventions
+
+Este projeto segue convenções oficiais das skills carregadas:
+
+### expo-project-structure
+- **kebab-case** para nomes de arquivo (ex: `exercicio-use-effect.tsx`, não `ExercicioUseEffect.tsx`)
+- Componentes reutilizáveis em `src/components/`
+- `StyleSheet.create({...})` ao final do arquivo do componente, não em arquivo separado
+- Testes colocalizados (ex: `format-date.test.ts` ao lado de `format-date.ts`)
+- Código do app em `src/`, config na raiz
+
+### expo-data-fetching
+- **fetch nativo** preferido sobre axios
+- **Sempre verificar** `if (!response.ok)` após fetch — try/catch só captura erros de rede (DNS, timeout), não erros HTTP 4xx/5xx
+- Para tokens sensíveis, usar `expo-secure-store` (não AsyncStorage)
+- Variáveis de ambiente com prefixo `EXPO_PUBLIC_`
+- React Query para apps complexos com cache
+
+### react-native-best-practices
+- Sub-skills disponíveis para projetos futuros: animations (Reanimated 4), gestures (Gesture Handler), SVG, on-device AI (ExecuTorch), rich text, multithreading, audio, JSI
+- Skills da Software Mansion para React Native no New Architecture
+
 ## Gotchas
 
-- **Empty repo**: `git status` shows untracked `docs/` only. No commits exist. Do not assume a working RN project.
+- **Repo ainda não scaffolded**: O repositório tem 1 commit com AGENTS.md e descrição. Projeto Expo ainda não foi inicializado — não assumir package.json, App.tsx ou node_modules.
 - **No `.gitignore`** by default — agents should create one after init (Expo template adds it; RN CLI may not).
+- **Verificação de `response.ok`**: a skill `expo-data-fetching` exige `if (!response.ok)` — não confie apenas em try/catch para erros HTTP
+- **kebab-case**: a skill `expo-project-structure` define kebab-case para nomes de arquivo (ex: `exercicio-use-effect.tsx`) — seguir esta convenção em todo o projeto
+- **StyleSheet.create**: manter ao final do arquivo do componente, conforme `expo-project-structure`
 - **JSONPlaceholder** may be slow on first request — that's expected, not a bug.
 - **Debounce (scenario 3)**: implement with `setTimeout` inside useEffect + cleanup returning `clearTimeout`. Do *not* import a debounce library — the exercise validates understanding of cleanup.
 - **Connectivity simulation (scenario 4)**: use `setInterval` to toggle a boolean state every few seconds. Do *not* import `@react-native-community/netinfo` — the exercise says "sem usar bibliotecas externas".
