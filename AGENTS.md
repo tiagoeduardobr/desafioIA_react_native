@@ -12,12 +12,13 @@ React Native learning exercise focused on `useEffect`. Single-screen component (
 
 ## Current state
 
-- Repository has **1 commit**: `5f12f42 Initial commit: add AGENTS.md and exercise description`
+- Repository has **3 commits** (initial commit, docs adjustments, skills-lock).
 - **Branch ativa:** `feature/implementacao-desafio-useeffect`
+- **Projeto Expo inicializado** (SDK 57, TypeScript 6.0.3, template blank-typescript)
+- **Componente implementado:** `src/components/exercicio-use-effect.tsx` com 4 cenários useEffect
 - **Skills globais instaladas:** 23 Expo skills + `react-native-best-practices` (em `~/.agents/skills/`)
 - **Plano revisado** em `.opencode/plans/` (2 planos disponíveis)
-- **Skills de referência carregadas:** `expo-project-structure`, `expo-data-fetching`, `react-native-best-practices`
-- Projeto Expo + TypeScript ainda não inicializado (pendente de TODO-EXP-01).
+- Pendente: commit final dos artefatos da implementação
 
 ## Exercise requirements (4 effects, 1 component)
 
@@ -78,7 +79,7 @@ Este projeto segue convenções oficiais das skills carregadas:
 
 ## Gotchas
 
-- **Repo ainda não scaffolded**: O repositório tem 1 commit com AGENTS.md e descrição. Projeto Expo ainda não foi inicializado — não assumir package.json, App.tsx ou node_modules.
+- **Repo scaffolded e projeto inicializado**: O repositório já tem 3 commits; o projeto Expo (SDK 57, blank-typescript) está inicializado — `package.json`, `App.tsx`, `index.ts`, `node_modules` e `src/components/exercicio-use-effect.tsx` já existem.
 - **No `.gitignore`** by default — agents should create one after init (Expo template adds it; RN CLI may not).
 - **Verificação de `response.ok`**: a skill `expo-data-fetching` exige `if (!response.ok)` — não confie apenas em try/catch para erros HTTP
 - **kebab-case**: a skill `expo-project-structure` define kebab-case para nomes de arquivo (ex: `exercicio-use-effect.tsx`) — seguir esta convenção em todo o projeto

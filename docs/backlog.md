@@ -48,14 +48,14 @@ Implementar o exercício de React Native focado em `useEffect`, conforme descrit
 
 ### Fase 0 — Setup de Skills OpenCode (Apenas Globais)
 
-- [ ] **TODO-INST-01:** Instalar Expo Official Skills globalmente
+- [x] **TODO-INST-01:** Instalar Expo Official Skills globalmente – Concluído em [31/07/2026:09:14]
   - **Acceptance:** Skills Expo instaladas em `~/.config/opencode/skills/`
   - **Verify:** `npx skills list -g` mostra skills do Expo
   - **Command:** `npx skills@latest add expo/skills --skill '*' -g -y`
   - **Files:** `~/.config/opencode/skills/` (global)
   - **Complexidade:** baixa
 
-- [ ] **TODO-INST-02:** Instalar react-native-best-practices globalmente
+- [x] **TODO-INST-02:** Instalar react-native-best-practices globalmente – Concluído em [31/07/2026:09:14]
   - **Acceptance:** Skills react-native instaladas em `~/.config/opencode/skills/`
   - **Verify:** `npx skills list -g` mostra `react-native-best-practices`
   - **Command:** `npx skills add software-mansion-labs/skills --skill react-native-best-practices -g -y`
@@ -64,14 +64,14 @@ Implementar o exercício de React Native focado em `useEffect`, conforme descrit
 
 ### Fase 1 — Inicialização do Projeto Expo
 
-- [ ] **TODO-EXP-01:** Criar projeto Expo com template blank
+- [x] **TODO-EXP-01:** Criar projeto Expo com template blank – Concluído em [31/07/2026:08:14]
   - **Acceptance:** `package.json`, `App.tsx`, `app.json`, `tsconfig.json`, `.gitignore`, `assets/` criados
   - **Verify:** `ls package.json app.json tsconfig.json App.tsx` mostra todos os arquivos
-  - **Command:** `npx create-expo-app . --template blank --yes`
+  - **Command:** `npx create-expo-app . --template blank-typescript --yes --no-agents-md` (divergência: template `blank` do SDK 57 gera App.js sem tsconfig.json; `blank-typescript` atende os acceptance criteria de TypeScript — aprovado em code-review)
   - **Files:** `package.json`, `app.json`, `tsconfig.json`, `App.tsx`, `.gitignore`, `assets/`, `node_modules/`
   - **Complexidade:** baixa
 
-- [ ] **TODO-EXP-02:** Verificar compatibilidade de dependências
+- [x] **TODO-EXP-02:** Verificar compatibilidade de dependências – Concluído em [31/07/2026:08:23]
   - **Acceptance:** Todas as versões de pacotes são compatíveis
   - **Verify:** Comando executa sem erros
   - **Command:** `npx expo install --fix`
@@ -79,37 +79,37 @@ Implementar o exercício de React Native focado em `useEffect`, conforme descrit
 
 ### Fase 2 — Implementação do Componente
 
-- [ ] **TODO-COMP-01:** Criar diretório `src/components/` e arquivo `exercicio-use-effect.tsx`
+- [x] **TODO-COMP-01:** Criar diretório `src/components/` e arquivo `exercicio-use-effect.tsx` – Concluído em [31/07/2026:08:44]
   - **Acceptance:** Arquivo criado em `src/components/exercicio-use-effect.tsx`. Manter `StyleSheet.create({...})` ao final do arquivo do componente (convenção `expo-project-structure`).
   - **Verify:** `ls src/components/exercicio-use-effect.tsx`
   - **Files:** `src/components/exercicio-use-effect.tsx`
   - **Complexidade:** média
 
-- [ ] **TODO-COMP-02:** Implementar Cenário 1 — Fetch de posts no mount
+- [x] **TODO-COMP-02:** Implementar Cenário 1 — Fetch de posts no mount – Concluído em [31/07/2026:08:44]
   - **Acceptance:** Ao montar o componente, busca `https://jsonplaceholder.typicode.com/posts`. Mostra indicador de loading enquanto carrega. Mostra mensagem de erro se a requisição falhar. **Verifica `if (!response.ok)` para capturar erros HTTP 4xx/5xx, não apenas erros de rede.** Executa apenas uma vez (`[]`).
   - **Verify:** Código usa `useEffect` com `[]`, estado `loading`/`error`/`posts`, `fetch` com try/catch, `ActivityIndicator` para loading. Verificação de `if (!response.ok)` antes de `response.json()`.
   - **Files:** `src/components/exercicio-use-effect.tsx`
   - **Complexidade:** média
 
-- [ ] **TODO-COMP-03:** Implementar Cenário 2 — Timer com setInterval + cleanup
+- [x] **TODO-COMP-03:** Implementar Cenário 2 — Timer com setInterval + cleanup – Concluído em [31/07/2026:08:44]
   - **Acceptance:** Contador de segundos iniciando em 0, incrementa a cada 1s. `clearInterval` no cleanup do useEffect. Cleanup é essencial para evitar vazamento de memória.
   - **Verify:** `useEffect` com `setInterval` e `return () => clearInterval(...)`. Array deps vazio `[]`.
   - **Files:** `src/components/exercicio-use-effect.tsx`
   - **Complexidade:** baixa
 
-- [ ] **TODO-COMP-04:** Implementar Cenário 3 — Input de busca com debounce ~500ms
+- [x] **TODO-COMP-04:** Implementar Cenário 3 — Input de busca com debounce ~500ms – Concluído em [31/07/2026:08:44]
   - **Acceptance:** Campo `TextInput` para filtrar posts por título. Usa `setTimeout` dentro do useEffect com cleanup `clearTimeout`. Dependências: `[searchText, posts]`. Não filtra a cada tecla — espera ~500ms de inatividade.
   - **Verify:** `useEffect` com `setTimeout` e `return () => clearTimeout(...)`. Array deps `[searchText, posts]`. Estado `searchText` controlado pelo input.
   - **Files:** `src/components/exercicio-use-effect.tsx`
   - **Complexidade:** média
 
-- [ ] **TODO-COMP-05:** Implementar Cenário 4 — Simular online/offline com setInterval
+- [x] **TODO-COMP-05:** Implementar Cenário 4 — Simular online/offline com setInterval – Concluído em [31/07/2026:08:44]
   - **Acceptance:** Simula conectividade alternando estado a cada poucos segundos. Mostra aviso quando "offline". Cleanup do intervalo. Sem dependências externas.
   - **Verify:** `useEffect` com `setInterval` e `return () => clearInterval(...)`. Estado `isOnline` alterna a cada ~3-5s. Exibe `<View>` ou `<Text>` de aviso quando offline.
   - **Files:** `src/components/exercicio-use-effect.tsx`
   - **Complexidade:** média
 
-- [ ] **TODO-APP-01:** Atualizar `App.tsx` para renderizar `exercicio-use-effect`
+- [x] **TODO-APP-01:** Atualizar `App.tsx` para renderizar `exercicio-use-effect` – Concluído em [31/07/2026:08:44]
   - **Acceptance:** `App.tsx` importa e renderiza `<ExercicioUseEffect />` como componente raiz
   - **Verify:** `App.tsx` contém `import ExercicioUseEffect from './src/components/exercicio-use-effect'`
   - **Files:** `App.tsx`
@@ -117,14 +117,14 @@ Implementar o exercício de React Native focado em `useEffect`, conforme descrit
 
 ### Fase 3 — Verificação
 
-- [ ] **TODO-VRF-01:** Verificar que o projeto compila
+- [x] **TODO-VRF-01:** Verificar que o projeto compila – Concluído em [31/07/2026:09:14]
   - **Acceptance:** Expo bundler consegue processar o projeto sem erros de TypeScript
   - **Verify:** `npx expo export --platform web` (ou `npx tsc --noEmit`) executa sem erros
   - **Complexidade:** baixa
 
 ### Fase 4a — README de Portfolio
 
-- [ ] **TODO-README-01:** Criar `README.md` raiz com estrutura portfolio-ready
+- [x] **TODO-README-01:** Criar `README.md` raiz com estrutura portfolio-ready – Concluído em [31/07/2026:09:14]
   - **Acceptance:** README.md contém: título e badge, sobre o projeto, tecnologias & metodologia (OpenCode, SDD, skills), os 4 cenários useEffect, questionário respondido, estrutura do projeto, seção "🎯 Para Recrutadores"
   - **Verify:** README.md legível e completo
   - **Files:** `README.md`
@@ -132,7 +132,7 @@ Implementar o exercício de React Native focado em `useEffect`, conforme descrit
 
 ### Fase 4 — Perguntas Pós-Implementação
 
-- [ ] **TODO-DOC-01:** Responder às 4 perguntas em `docs/respostas.md`
+- [x] **TODO-DOC-01:** Responder às 4 perguntas em `docs/respostas.md` – Concluído em [31/07/2026:09:14]
   - **Acceptance:** Arquivo `docs/respostas.md` criado com respostas claras e fundamentadas
   - **Verify:** Arquivo existe e contém respostas para as 4 questões do `docs/desafio.md`
   - **Files:** `docs/respostas.md`

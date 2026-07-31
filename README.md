@@ -89,25 +89,21 @@ As respostas completas para as 4 perguntas pós-implementação estão disponív
 
 ```
 desafioIA_react_native/
-├── assets/                            # Assets do Expo (ícones, splash)
+├── assets/                    # Assets do Expo (ícones)
 ├── docs/
-│   ├── backlog.md                     # Plano detalhado de implementação
-│   ├── desafio.md                     # Descrição original do exercício
-│   └── respostas.md                   # Respostas ao questionário pós-implementação
+│   ├── desafio.md            # Descrição do exercício
+│   └── respostas.md          # Respostas ao questionário
 ├── src/
 │   └── components/
-│       └── exercicio-use-effect.tsx   # 🎯 Componente principal (4 useEffects, 1 arquivo)
-├── .agents/
-│   └── skills/                        # Skills de referência (Software Mansion)
+│       └── exercicio-use-effect.tsx  # Componente principal (4 useEffects)
 ├── .opencode/
-│   ├── plans/                         # Planos de implementação orquestrados
-│   └── skills/                        # Skills locais do projeto
-├── AGENTS.md                          # Instruções para agentes OpenCode
-├── App.tsx                            # Entry point da aplicação
-├── app.json                           # Configuração do Expo
-├── package.json                       # Dependências do projeto
-├── tsconfig.json                      # Configuração do TypeScript
-└── README.md                          # 📄 Este arquivo
+│   └── plans/                # Planos de implementação (SDD)
+├── AGENTS.md                 # Instruções para agentes OpenCode
+├── App.tsx                   # Entry point (SafeAreaProvider + componente)
+├── app.json                  # Config Expo
+├── index.ts                  # Entry do Expo
+├── package.json
+└── README.md                 # Este arquivo
 ```
 
 ## 🔄 Metodologia: Projeto Guiado por IA
